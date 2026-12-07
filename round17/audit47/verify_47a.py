@@ -303,7 +303,7 @@ def run():
                           side, border, rational(claim['smear']), 'candidate')
     require(finite == rational(claim['finite']), 'finite fraction differs from claim')
     places = len(claim['decimal'].split('.')[1])
-    require(finite != 0 and abs(finite - Fraction(claim['decimal'])) <= Fraction(1, 2 * 10**places),
+    require(0 <= finite - Fraction(claim['decimal']) < Fraction(1, 10**places),
             'finite decimal differs from claim at supplied precision')
     require(finite > baseline_q, 'finite candidate fails strongest periodic gate')
     show('finite function L1 norm', side**2 * cell_mass)
